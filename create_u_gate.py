@@ -59,9 +59,12 @@ def CREATE_U_GATE() -> Gate:
             my_coefficient = np.real(commuting_group[j].coeffs)
 
             # Create Trotterized gate for the current Pauli string
-            trotterized_gate = CREATE_PAULI_STRING_GATE(my_pauli_string[0], my_coefficient[0])
+            trotterized_gate = CREATE_PAULI_STRING_GATE(str(my_pauli_string[0]), my_coefficient[0])
+            assert trotterized_gate is not None
+            assert circuit is not None
 
             # Compose the gate into the circuit on all qubits
             circuit = circuit.compose(trotterized_gate, circuit.qubits)
 
+    assert circuit is not None
     return circuit.to_gate()
