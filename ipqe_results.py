@@ -76,5 +76,4 @@ def IPQE_RESULTS(r: int) -> None:
     print(f"  Estimated E_0:   {-2 * np.pi * decimal_fraction:.10f} Hartree")
     print("=" * 50)
 
-
 IPQE_RESULTS(8)
