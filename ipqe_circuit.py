@@ -89,7 +89,6 @@ def CREATE_IPQE_CIRCUIT(r: int, k: int, phi: str) -> str:
 
     # Create controlled unitary gate with label for phase estimation
     controlled_u_gate = UnitaryGate(trotter_op_to_power, label=f"U^{2**(k-1)}").control()
-
     # Compose controlled evolution gate into circuit on all qubits
     circuit = circuit.compose(controlled_u_gate, circuit.qubits)
 
@@ -131,3 +130,7 @@ def CREATE_IPQE_CIRCUIT(r: int, k: int, phi: str) -> str:
         return "0"
     elif counts["0"] < counts["1"]:
         return "1"
+
+    # Ties will not happen with an odd number of shots
+    # But probabilites should tilt to a single value either way
+    else: return "Tie"
