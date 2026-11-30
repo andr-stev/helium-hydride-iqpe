@@ -1,9 +1,6 @@
 
-import numpy
 from qiskit import QuantumCircuit, QuantumRegister
 from qiskit.circuit import Gate
-
-from hamiltonian import HeH_HAMILTONIAN
 
 
 def CREATE_PAULI_STRING_GATE(pauli_string: str, coefficient: float) -> Gate:
