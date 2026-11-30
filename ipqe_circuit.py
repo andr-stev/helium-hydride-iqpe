@@ -32,7 +32,7 @@ def CREATE_IPQE_CIRCUIT(t, k, phi):
 
     my_trotter_op = Operator(my_u_gate)
 
-    trotter_op_to_power = (my_trotter_op)**2**(k-1)
+    trotter_op_to_power = (my_trotter_op)**(2**(k-1))
 
     controlled_u_gate = UnitaryGate(trotter_op_to_power, label=f"U^{2**(k-1)}").control()
 
