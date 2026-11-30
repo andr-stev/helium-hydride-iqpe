@@ -4,7 +4,7 @@ This module provides functionality to build and map the second-quantized
 Hamiltonian of helium hydride ion (HeH+) to a qubit operator using
 Jordan-Wigner mapping.
 """
-
+import numpy as np
 from qiskit.quantum_info import SparsePauliOp
 from qiskit_nature.second_q.drivers import PySCFDriver
 from qiskit_nature.second_q.mappers import InterleavedQubitMapper, JordanWignerMapper
@@ -49,11 +49,13 @@ def HeH_HAMILTONIAN() -> SparsePauliOp:
     # Map second-quantized operator to qubit operator
     # This transforms fermionic creation/annihilation operators to qubit operators
     qubit_op = interleaved_mapper.map(problem.hamiltonian.second_q_op())
+    assert qubit_op is SparsePauliOp
     number_of_qubits = qubit_op.num_qubits
+    assert number_of_qubits is not None
 
     # Add nuclear repulsion energy as identity operator
     # Nuclear repulsion is a constant energy term independent of electronic state
-    nuclear_repulsion = 1.370925
+    nuclear_repulsion = np.array(1.370925)
     identity_pauli_string = "I" * number_of_qubits
     nuclear_op = SparsePauliOp([identity_pauli_string], nuclear_repulsion)
 
