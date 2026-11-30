@@ -57,11 +57,6 @@ def IPQE_RESULTS(r: int) -> None:
         # Prepend new bit to build phase from MSB to LSB
         phi = bit_result + phi
 
-    # Print phase estimate in binary format
-    print("Binary Result:", phi)
-    binary_fraction = "0." + phi
-    print("Binary Fraction:", binary_fraction)
-
     # Convert binary fraction to decimal
     binary_digits = list(phi)
     decimal_fraction = 0
