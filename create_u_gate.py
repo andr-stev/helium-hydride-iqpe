@@ -1,11 +1,10 @@
 
-from qiskit import ClassicalRegister, QuantumCircuit, QuantumRegister
+import numpy as np
+from qiskit import QuantumCircuit, QuantumRegister
 
-from commuting_terms import GET_COMMUTING_GROUPS
 from create_trotterized_circuits import CREATE_PAULI_STRING_GATE
 from hamiltonian import HeH_HAMILTONIAN
 
-import numpy as np
 
 def CREATE_U_GATE():
 
