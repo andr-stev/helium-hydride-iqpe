@@ -1,6 +1,7 @@
 
 from qiskit import ClassicalRegister, QuantumCircuit, QuantumRegister
 
+from commuting_terms import GET_COMMUTING_GROUPS
 from create_trotterized_circuits import CREATE_PAULI_STRING_GATE
 from hamiltonian import HeH_HAMILTONIAN
 
@@ -9,6 +10,9 @@ import numpy as np
 def CREATE_U_GATE():
 
     my_hamil = HeH_HAMILTONIAN()
+    # print(my_hamil, "\n")
+
+    commuting_hamil = my_hamil.group_commuting()
 
     num_qubits = my_hamil.num_qubits
 
@@ -16,15 +20,24 @@ def CREATE_U_GATE():
 
     circuit = QuantumCircuit(system)
 
-    # print(len(my_hamil))
-    for i in range(len(my_hamil)):
+    for i in range(len(commuting_hamil)):
 
-        my_pauli_string = my_hamil[i].paulis
-        my_coefficient = np.real(my_hamil[i].coeffs)
+        commuting_group = commuting_hamil[i]
+        # print(commuting_group, "\n")
 
-        trotterized_gate = CREATE_PAULI_STRING_GATE(my_pauli_string[0], my_coefficient[0])
+        # print(len(my_hamil))
+        for j in range(len(commuting_group)):
 
-        circuit = circuit.compose(trotterized_gate, circuit.qubits)
+            my_pauli_string = commuting_group[j].paulis
+            my_coefficient = np.real(commuting_group[j].coeffs)
 
+            trotterized_gate = CREATE_PAULI_STRING_GATE(my_pauli_string[0], my_coefficient[0])
+
+            circuit = circuit.compose(trotterized_gate, circuit.qubits)
+
+    # print(circuit.draw("text"))
 
     return circuit.to_gate()
+
+
+CREATE_U_GATE()
