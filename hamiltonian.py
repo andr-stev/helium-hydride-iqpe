@@ -49,7 +49,6 @@ def HeH_HAMILTONIAN() -> SparsePauliOp:
     # Map second-quantized operator to qubit operator
     # This transforms fermionic creation/annihilation operators to qubit operators
     qubit_op = interleaved_mapper.map(problem.hamiltonian.second_q_op())
-    assert qubit_op is SparsePauliOp
     number_of_qubits = qubit_op.num_qubits
     assert number_of_qubits is not None
 
